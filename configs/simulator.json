@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "num_machines": 500,
+  "steps": 300,
+  "horizon": 24,
+  "sensor_names": ["temperature", "vibration", "speed", "current"],
+  "fault_types": ["bearing", "overheating", "electrical"],
+  "initial_wear_range": [0.0, 0.25],
+  "wear_speed_range": [0.0018, 0.0060],
+  "failure_wear_range": [0.9, 1.1],
+  "wear_randomness": 0.6,
+  "load_base_range": [0.4, 0.6],
+  "load_swing": 0.05,
+  "load_period_range": [40, 120],
+  "base_values": [55.0, 2.0, 1500.0, 10.0],
+  "load_effect": [18.0, 1.2, 40.0, 6.0],
+  "offset_scale": [2.0, 0.25, 15.0, 0.5],
+  "noise_std": [0.6, 0.15, 6.0, 0.25],
+  "fault_gains": {
+    "bearing": [5.0, 3.5, 0.0, 1.0],
+    "overheating": [20.0, 1.2, -15.0, 3.0],
+    "electrical": [5.0, 1.2, -80.0, 7.0]
+  },
+  "split_fractions": [0.7, 0.15, 0.15],
+  "split_seed": 42
+}

@@ -1,0 +1,44 @@
+{
+  "simulator_file": "configs/simulator.json",
+  "simulator_overrides": {},
+  "data_file": "data/simulated_data.pt",
+  "machines_file": "data/machines.json",
+  "splits_file": "data/splits.json",
+  "output_dir": "results",
+  "seeds": [0, 1, 2],
+  "align_window": 30,
+  "train_stride": 5,
+  "eval_stride": 1,
+  "error_count": 10,
+  "demo_model": "cnn_w30",
+  "success": {
+    "minimum_f1_gain": 0.1,
+    "baselines": ["threshold", "trend"]
+  },
+  "model": {
+    "channels": 16,
+    "hidden": 32,
+    "layer_dropout": 0.2
+  },
+  "training": {
+    "epochs": 25,
+    "batch_size": 256,
+    "validation_batch_size": 1024,
+    "learning_rate": 0.001,
+    "sensor_dropout_probability": 0.3
+  },
+  "robustness": {
+    "noise_levels": [0.25, 0.5, 1.0],
+    "sensors_off": ["temperature", "vibration", "speed", "current"],
+    "replace_with": "training_mean"
+  },
+  "experiments": [
+    {"name": "always_normal", "model": "always_normal"},
+    {"name": "threshold", "model": "threshold"},
+    {"name": "trend", "model": "trend", "window": 30, "sensors": ["temperature", "vibration"]},
+    {"name": "cnn_w1", "model": "cnn", "window": 1, "sensor_dropout": true},
+    {"name": "cnn_w10", "model": "cnn", "window": 10, "sensor_dropout": true},
+    {"name": "cnn_w30", "model": "cnn", "window": 30, "sensor_dropout": true},
+    {"name": "cnn_w30_no_dropout", "model": "cnn", "window": 30, "sensor_dropout": false}
+  ]
+}

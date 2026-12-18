@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+results/checkpoints/*_best.pt
+results_quick/
+data/quick_*
+PROJECT_Programming_For_AI_and_ML.pdf
+AI System for Predicting Machine Failures - Dimitri Sabra.pdf
+AI System for Predicting Machine Failures - Dimitri Sabra.docx
+~$*.docx

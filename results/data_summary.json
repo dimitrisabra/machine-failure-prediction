@@ -1,0 +1,26 @@
+{
+  "machines": 500,
+  "splits": {
+    "train": {
+      "machines": 350,
+      "windows": 69341,
+      "at_risk_fraction": 0.0963643416762352
+    },
+    "val": {
+      "machines": 75,
+      "windows": 14529,
+      "at_risk_fraction": 0.09339940547943115
+    },
+    "test": {
+      "machines": 75,
+      "windows": 15484,
+      "at_risk_fraction": 0.084990955889225
+    }
+  },
+  "faults": {
+    "bearing": 171,
+    "electrical": 160,
+    "overheating": 169
+  },
+  "machines_that_fail": 403
+}
